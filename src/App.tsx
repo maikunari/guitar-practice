@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncE
 import { getAudio } from './audio/audio';
 import { computePeaks, type Peaks } from './audio/peaks';
 import { findBeats } from './beats/client';
-import { barIndexAt, barLabel, buildGrid, lineAfter, lineBefore, snapTime, type Grid, type SnapMode } from './beats/grid';
+import { barIndexAt, barLabel, buildGrid, lineAfter, lineBefore, snapTime, stepTime, type Grid, type SnapMode } from './beats/grid';
 import { mixToMono } from './beats/resample';
 import { AUDIO_ACCEPT, fileKind, TAB_ACCEPT } from './lib/files';
 import { fingerprint } from './lib/fingerprint';
@@ -107,6 +107,10 @@ export function App() {
           : { kind: 'none' };
 
   const snap = useCallback((t: number) => snapTime(t, grid, practice.snap, duration), [grid, practice.snap, duration]);
+  const stepSnapped = useCallback(
+    (t: number, direction: -1 | 1) => stepTime(t, direction, grid, practice.snap, duration),
+    [grid, practice.snap, duration],
+  );
   const readPosition = useCallback(() => engine.position(), [engine]);
   const readLoopPass = useCallback(() => engine.loopPass(), [engine]);
 
@@ -572,6 +576,7 @@ export function App() {
               playing={playing}
               readPosition={readPosition}
               snap={snap}
+              step={stepSnapped}
               onViewChange={setView}
               onSeek={(t) => engine.seek(t)}
               onLoopChange={setLoopRegion}

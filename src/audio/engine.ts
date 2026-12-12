@@ -124,7 +124,7 @@ export class PlaybackEngine {
     this.pausedAt = 0;
     this.loop = null;
     this.send({ type: 'load', channels, sampleRate: this.ctx.sampleRate }, channels.map((c) => c.buffer));
-    this.update({ loaded: this.totalFrames > 0, playing: false, error: null });
+    this.update({ loaded: this.totalFrames > 0, playing: false, quality: 'finer', error: null });
   }
 
   unload() {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { barNumberAt, buildGrid, estimateBpm, lineAfter, lineBefore, snapTime, type BeatAnalysis } from './grid';
+import { barNumberAt, buildGrid, estimateBpm, lineAfter, lineBefore, snapTime, stepTime, type BeatAnalysis } from './grid';
 
 /** 120 bpm from t=1.0, four beats per bar, twelve beats. */
 const beats = Array.from({ length: 12 }, (_, i) => 1 + i * 0.5);
@@ -71,6 +71,24 @@ describe('stepping between lines', () => {
     expect(lineBefore(grid.bars, 3)).toBe(1);
     expect(lineAfter(grid.bars, 5)).toBeNull();
     expect(lineBefore(grid.bars, 1)).toBeNull();
+  });
+
+  it('steps a loop end to the next or previous line of the active snap set', () => {
+    expect(stepTime(3, 1, grid, 'bar', 10)).toBe(5);
+    expect(stepTime(3, -1, grid, 'bar', 10)).toBe(1);
+    expect(stepTime(3, 1, grid, 'beat', 10)).toBe(3.5);
+    expect(stepTime(3, -1, grid, 'beat', 10)).toBe(2.5);
+  });
+
+  it('steps to the track edges past the first and last line', () => {
+    expect(stepTime(5, 1, grid, 'bar', 10)).toBe(10);
+    expect(stepTime(1, -1, grid, 'bar', 10)).toBe(0);
+  });
+
+  it('steps by one beat, or half a second without a grid, when not snapping', () => {
+    expect(stepTime(3.2, 1, grid, 'off', 10)).toBeCloseTo(3.7);
+    expect(stepTime(3.2, -1, null, 'bar', 10)).toBeCloseTo(2.7);
+    expect(stepTime(0.2, -1, grid, 'off', 10)).toBe(0);
   });
 
   it('numbers bars from one and reports nothing before the first bar', () => {

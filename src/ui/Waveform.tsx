@@ -23,6 +23,7 @@ export interface WaveformProps {
   playing: boolean;
   readPosition: () => number;
   snap: (seconds: number) => number;
+  step: (seconds: number, direction: -1 | 1) => number;
   onViewChange: (view: WaveView) => void;
   onSeek: (seconds: number) => void;
   onLoopChange: (a: number, b: number) => void;
@@ -89,7 +90,7 @@ function drawWave(
 }
 
 export function Waveform(props: WaveformProps) {
-  const { peaks, duration, grid, loop, loopOn, view, playing, readPosition, snap, onViewChange, onSeek, onLoopChange } = props;
+  const { peaks, duration, grid, loop, loopOn, view, playing, readPosition, snap, step, onViewChange, onSeek, onLoopChange } = props;
   const mainRef = useRef<HTMLDivElement>(null);
   const mainCanvasRef = useRef<HTMLCanvasElement>(null);
   const overviewRef = useRef<HTMLDivElement>(null);
@@ -307,8 +308,7 @@ export function Waveform(props: WaveformProps) {
     event.preventDefault();
     event.stopPropagation();
     const direction = event.key === 'ArrowLeft' ? -1 : 1;
-    const step = grid?.bpm ? 60 / grid.bpm : 0.5;
-    const moved = snap(loop[end] + direction * step);
+    const moved = step(loop[end], direction);
     if (end === 'a' && moved < loop.b) onLoopChange(moved, loop.b);
     if (end === 'b' && moved > loop.a) onLoopChange(loop.a, moved);
   };

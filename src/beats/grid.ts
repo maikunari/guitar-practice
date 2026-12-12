@@ -150,6 +150,17 @@ export function lineBefore(lines: number[], t: number): number | null {
   return null;
 }
 
+/** The next or previous line in the snap set from `t`; one beat (or half a second) when not snapping. */
+export function stepTime(t: number, direction: -1 | 1, grid: Grid | null, mode: SnapMode, duration: number): number {
+  const lines = linesFor(grid, mode);
+  if (lines.length === 0) {
+    const step = grid?.bpm ? 60 / grid.bpm : 0.5;
+    return Math.min(duration, Math.max(0, t + direction * step));
+  }
+  const target = direction < 0 ? lineBefore(lines, t) : lineAfter(lines, t);
+  return target ?? (direction < 0 ? 0 : duration);
+}
+
 /** Index into `grid.bars` of the bar containing `t`, or -1 before the first bar. */
 export function barIndexAt(grid: Grid, t: number): number {
   let index = -1;
