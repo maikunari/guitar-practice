@@ -1,0 +1,8 @@
+node_modules
+dist
+*.local
+.vite
+
+# Copied in from alphaTab on every dev start and build.
+public/font
+public/soundfont
