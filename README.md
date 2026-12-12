@@ -104,6 +104,8 @@ npm run lint
 npm run build
 ```
 
+The same four checks run on GitHub for every pull request and every push to `main` (`.github/workflows/ci.yml`, Node 26.13.1).
+
 Where things are:
 
 - `src/audio` – playback engine, the time-stretch worker, loop path maths, waveform peaks
