@@ -1,5 +1,7 @@
 # guitar-practice
 
+**Try it live (free, 100% in your browser):** https://guitar-practice-5f2.pages.dev/
+
 A personal practice player for guitar. Open a recording, slow it down without changing the pitch, loop a few bars, and follow a tab that moves with the audio.
 
 It runs entirely in the browser. Audio and tab files are read on the device and are never uploaded.
